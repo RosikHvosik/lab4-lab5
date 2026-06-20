@@ -1,23 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
-
+import "./CSS/App.css"
+import { useState } from "react";
+import buildings from "./data";
+import Table from "./components/Table"
+import Chart from "./components/chart";
 function App() {
+  const [dataTable, setDataTable] = useState(buildings);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h3>Самые высокие здания и сооружения</h3>
+      <Chart data={dataTable}/>
+      <Table
+        data={dataTable}
+        fullData={buildings}
+        amountRows="15"
+        filtering={setDataTable}
+        onResetFilters={setDataTable}
+      />
     </div>
   );
 }
